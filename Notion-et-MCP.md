@@ -17,6 +17,9 @@ avec FastMCP.
   agent) peut appeler le même outil sans modification.
 - **Contrat typé.** L'entrée de l'outil est un modèle Pydantic
   (`title`, `tags`, `markdown_content`).
+- **Moindre privilège.** Les secrets Notion sont dans `mcp-server/.env`, chargé
+  par ce seul conteneur : le backend, exposé et qui reçoit les images, n'a
+  jamais la clé Notion, et le connecteur n'a pas la clé Gemini.
 
 ```mermaid
 sequenceDiagram
@@ -66,6 +69,9 @@ Dans tous les cas, la base doit être **partagée avec l'intégration** Notion d
 la clé est dans `NOTION_API_KEY`, et son ID renseigné dans `NOTION_DATABASE_ID`.
 
 ## Variables
+
+Toutes dans `mcp-server/.env` (modèle : `mcp-server/.env.example`), jamais dans
+le `.env` du backend.
 
 | Variable | Rôle |
 |---|---|

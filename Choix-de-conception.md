@@ -54,8 +54,9 @@ lisibilité suffisante sur des captures d'écran.
 
 **Quoi.** Service `mcp-server` indépendant, outil typé, schéma Notion lu à
 l'exécution.
-**Pourquoi.** Isolation des dépendances et des clés, réutilisation par d'autres
-clients MCP, tolérance aux bases configurées différemment. Voir
+**Pourquoi.** Isolation des dépendances et des clés (chaque conteneur a son
+propre fichier de secrets : le backend n'a jamais la clé Notion), réutilisation
+par d'autres clients MCP, tolérance aux bases configurées différemment. Voir
 [Notion et MCP](Notion-et-MCP).
 
 ## Limites et suite
